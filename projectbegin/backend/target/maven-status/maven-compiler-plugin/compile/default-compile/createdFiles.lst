@@ -1,6 +1,5 @@
 com/festival/greeting/config/EmailConfig.class
 com/festival/greeting/service/UserService.class
-com/festival/greeting/dto/LoginRequest.class
 com/festival/greeting/controller/AuthController.class
 com/festival/greeting/service/FriendService.class
 com/festival/greeting/dto/friend/FriendGroupDTO.class
@@ -11,7 +10,6 @@ com/festival/greeting/service/HolidayServiceImpl.class
 com/festival/greeting/dto/friend/CreateFriendRequest.class
 com/festival/greeting/service/GreetingTemplateServiceImpl.class
 com/festival/greeting/service/GreetingTemplateService.class
-com/festival/greeting/security/AuthTokenFilter.class
 com/festival/greeting/Application.class
 com/festival/greeting/repository/HolidayRepository.class
 com/festival/greeting/repository/FriendGroupRepository.class
@@ -20,15 +18,8 @@ com/festival/greeting/config/OpenApiConfig.class
 com/festival/greeting/service/EmailLogServiceImpl.class
 com/festival/greeting/entity/EmailLog.class
 com/festival/greeting/dto/friend/CreateFriendGroupRequest.class
-com/festival/greeting/dto/UserResponse.class
 com/festival/greeting/controller/FriendController.class
-com/festival/greeting/dto/SignupRequest.class
-com/festival/greeting/security/JwtUtils.class
-com/festival/greeting/security/AuthEntryPointJwt.class
 com/festival/greeting/dto/friend/UpdateFriendGroupRequest.class
-com/festival/greeting/dto/JwtResponse.class
-com/festival/greeting/security/UserDetailsImpl.class
-com/festival/greeting/security/UserDetailsServiceImpl.class
 com/festival/greeting/entity/GreetingTemplate.class
 com/festival/greeting/entity/User.class
 com/festival/greeting/config/JwtConfig.class

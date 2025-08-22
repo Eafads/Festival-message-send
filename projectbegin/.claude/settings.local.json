@@ -22,7 +22,11 @@
       "Bash(brew services list:*)",
       "Bash(lsof:*)",
       "Bash(grep:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(mvn compile:*)",
+      "Bash(mvn test:*)",
+      "Bash(jps:*)",
+      "Bash(pkill:*)"
     ],
     "deny": [],
     "ask": []

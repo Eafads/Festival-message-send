@@ -10,11 +10,8 @@
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/config/DatabaseConfig.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/holiday/UpdateHolidayRequest.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/controller/AuthController.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/security/AuthTokenFilter.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/controller/HolidayController.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/Application.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/security/JwtUtils.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/LoginRequest.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/repository/FriendRepository.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/friend/FavoriteToggleRequest.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/config/EmailConfig.java
@@ -26,17 +23,12 @@
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/entity/FriendGroup.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/service/FriendGroupServiceImpl.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/repository/EmailLogRepository.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/SignupRequest.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/controller/EmailLogController.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/UserResponse.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/service/HolidayServiceImpl.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/security/UserDetailsImpl.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/repository/GreetingTemplateRepository.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/config/JwtConfig.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/template/UpdateGreetingTemplateRequest.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/security/AuthEntryPointJwt.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/service/EmailService.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/security/UserDetailsServiceImpl.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/repository/FriendGroupRepository.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/template/CreateGreetingTemplateRequest.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/friend/CreateFriendGroupRequest.java
@@ -51,7 +43,6 @@
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/service/UserService.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/entity/Friend.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/service/FriendServiceImpl.java
-/Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/JwtResponse.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/service/GreetingTemplateServiceImpl.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/repository/UserRepository.java
 /Users/jackl/Desktop/festival_project/projectbegin/backend/src/main/java/com/festival/greeting/dto/holiday/CreateHolidayRequest.java
