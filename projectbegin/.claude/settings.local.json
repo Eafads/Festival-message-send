@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(npm create vite@latest:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss init:*)",
+      "Bash(tailwindcss init:*)",
+      "Bash(./node_modules/.bin/tailwindcss init:*)",
+      "Bash(npm cache clean:*)",
+      "Bash(sudo npm cache clean:*)",
+      "Bash(npm run dev:*)",
+      "Bash(killall:*)",
+      "Bash(npm run:*)",
+      "Bash(cat:*)",
+      "Bash(mvn clean install:*)",
+      "Bash(rm:*)",
+      "Bash(mvn clean compile:*)",
+      "Bash(mvn spring-boot:run:*)",
+      "Bash(brew services list:*)",
+      "Bash(lsof:*)",
+      "Bash(grep:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
