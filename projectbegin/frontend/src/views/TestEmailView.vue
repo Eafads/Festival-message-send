@@ -248,7 +248,7 @@ import {
   InformationCircleIcon,
   DocumentTextIcon
 } from '@heroicons/vue/24/outline'
-import { friendApi, templateApi } from '@/services/apiService'
+import { friendApi, templateApi, testEmailApi } from '@/services/apiService'
 
 // 数据类型
 interface Friend {
@@ -372,9 +372,14 @@ const sendTestEmail = async () => {
       }
 
       try {
-        // 调用测试发送API
-        const response = await testSendEmailApi(emailData)
-        return { success: true, friend: friend.nickname, data: response }
+        // 调用真实的测试发送API
+        const response = await testEmailApi.sendTestEmail(emailData)
+        return { 
+          success: response.data.success, 
+          friend: friend.nickname, 
+          data: response.data,
+          error: response.data.message
+        }
       } catch (err: any) {
         return { 
           success: false, 
@@ -413,21 +418,21 @@ const sendTestEmail = async () => {
   }
 }
 
-// 测试发送API
-const testSendEmailApi = async (data: any) => {
-  // 这里需要调用后端的测试发送API
-  // 暂时使用模拟API
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      // 模拟90%的成功率
-      if (Math.random() > 0.1) {
-        resolve({ message: '发送成功' })
-      } else {
-        reject(new Error('发送失败：网络错误'))
-      }
-    }, 1000)
-  })
-}
+// 移除模拟API
+// const testSendEmailApi = async (data: any) => {
+//   // 这里需要调用后端的测试发送API
+//   // 暂时使用模拟API
+//   return new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       // 模拟90%的成功率
+//       if (Math.random() > 0.1) {
+//         resolve({ message: '发送成功' })
+//       } else {
+//         reject(new Error('发送失败：网络错误'))
+//       }
+//     }, 1000)
+//   })
+// }
 
 // 组件挂载时获取数据
 onMounted(() => {

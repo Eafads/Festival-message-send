@@ -92,7 +92,8 @@ export const emailLogApi = {
 // 邮件测试发送API
 export const testEmailApi = {
   sendTestEmail: (data: any) => apiClient.post('/email/test-send', data),
-  sendBulkTestEmail: (data: any) => apiClient.post('/email/test-send/bulk', data)
+  sendBulkTestEmail: (data: any) => apiClient.post('/email/test-send/bulk', data),
+  sendSimpleTest: (data: any) => apiClient.post('/email/send-simple-test', data)
 }
 
 export default apiClient
