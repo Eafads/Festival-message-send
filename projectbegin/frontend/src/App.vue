@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { friendApi, templateApi, testEmailApi } from '@/services/apiService'
 </script>
 
 <template>
@@ -23,6 +24,15 @@ import { RouterLink, RouterView } from 'vue-router'
               </RouterLink>
               <RouterLink to="/templates" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
                 问候模板
+              </RouterLink>
+              <RouterLink to="/scheduled-greetings" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                定时发送
+              </RouterLink>
+              <RouterLink to="/test-email" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                邮件测试
+              </RouterLink>
+              <RouterLink to="/email-logs" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                发送记录
               </RouterLink>
               <RouterLink to="/api-test" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
                 API测试

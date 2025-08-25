@@ -89,4 +89,10 @@ export const emailLogApi = {
   retrySendEmail: (id: number) => apiClient.put(`/email-logs/${id}/retry`)
 }
 
+// 邮件测试发送API
+export const testEmailApi = {
+  sendTestEmail: (data: any) => apiClient.post('/email/test-send', data),
+  sendBulkTestEmail: (data: any) => apiClient.post('/email/test-send/bulk', data)
+}
+
 export default apiClient

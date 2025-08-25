@@ -67,4 +67,9 @@ public class HolidayServiceImpl implements HolidayService {
     public List<Holiday> getRecurringHolidays() {
         return holidayRepository.findByIsRecurringTrue();
     }
+
+    @Override
+    public List<Holiday> getHolidaysByDate(LocalDate date) {
+        return holidayRepository.findByHolidayDate(date);
+    }
 }

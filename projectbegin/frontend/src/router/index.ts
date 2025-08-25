@@ -12,9 +12,6 @@ const router = createRouter({
     {
       path: '/about',
       name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
       component: () => import('../views/AboutView.vue')
     },
     {
@@ -38,9 +35,19 @@ const router = createRouter({
       component: () => import('../views/EmailLogView.vue')
     },
     {
+      path: '/test-email',
+      name: 'test-email',
+      component: () => import('../views/TestEmailView.vue')
+    },
+    {
       path: '/settings',
       name: 'settings',
       component: () => import('../views/SettingsView.vue')
+    },
+    {
+      path: '/scheduled-greetings',
+      name: 'scheduled-greetings',
+      component: () => import('../views/ScheduledGreetingView.vue')
     },
     {
       path: '/api-test',

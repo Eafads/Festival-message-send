@@ -15,4 +15,5 @@ public interface HolidayService {
     List<Holiday> getHolidaysByType(String type);
     List<Holiday> getHolidaysByDateRange(LocalDate startDate, LocalDate endDate);
     List<Holiday> getRecurringHolidays();
+    List<Holiday> getHolidaysByDate(LocalDate date);
 }

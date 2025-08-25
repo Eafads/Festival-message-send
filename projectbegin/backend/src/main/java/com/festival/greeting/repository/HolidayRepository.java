@@ -20,4 +20,6 @@ public interface HolidayRepository extends JpaRepository<Holiday, Long> {
     List<Holiday> findByDateRange(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
     
     List<Holiday> findByIsRecurringTrue();
+    
+    List<Holiday> findByHolidayDate(LocalDate holidayDate);
 }

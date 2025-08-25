@@ -37,6 +37,16 @@
           </button>
           
           <button 
+            @click="goToScheduledGreetings" 
+            class="bg-teal-600 text-white px-6 py-4 rounded-md text-lg font-medium hover:bg-teal-700 transition duration-300 ease-in-out transform hover:scale-105"
+          >
+            <div class="flex items-center justify-center">
+              <ClockIcon class="h-6 w-6 mr-2" />
+              <span>定时发送</span>
+            </div>
+          </button>
+          
+          <button 
             @click="goToEmailLogs" 
             class="bg-yellow-600 text-white px-6 py-4 rounded-md text-lg font-medium hover:bg-yellow-700 transition duration-300 ease-in-out transform hover:scale-105"
           >
@@ -77,6 +87,7 @@ import {
   CalendarIcon, 
   UserGroupIcon, 
   DocumentTextIcon, 
+  ClockIcon,
   EnvelopeIcon, 
   CogIcon, 
   CommandLineIcon 
@@ -94,6 +105,10 @@ const goToFriends = () => {
 
 const goToTemplates = () => {
   router.push('/templates')
+}
+
+const goToScheduledGreetings = () => {
+  router.push('/scheduled-greetings')
 }
 
 const goToEmailLogs = () => {
