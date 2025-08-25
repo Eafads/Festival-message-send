@@ -12,26 +12,32 @@ const apiClient = axios.create({
 
 // 添加请求拦截器
 apiClient.interceptors.request.use(
-  (config) => {
+  (config: any) => {
+    console.log('🚀 发送API请求:', config.method?.toUpperCase(), config.url);
+    console.log('📦 请求数据:', config.data);
     const token = localStorage.getItem('accessToken')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
     return config
   },
-  (error) => {
+  (error: any) => {
+    console.error('❌ 请求错误:', error);
     return Promise.reject(error)
   }
 )
 
 // 添加响应拦截器
 apiClient.interceptors.response.use(
-  (response) => {
+  (response: any) => {
+    console.log('✅ API响应成功:', response.status, response.data);
     return response
   },
-  (error) => {
+  (error: any) => {
+    console.error('❌ API响应错误:', error);
+    console.error('📊 错误状态码:', error.response?.status);
+    console.error('📋 错误数据:', error.response?.data);
     if (error.response?.status === 401) {
-      // 处理未授权错误
       localStorage.removeItem('accessToken')
       window.location.href = '/login'
     }

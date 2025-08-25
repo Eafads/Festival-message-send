@@ -12,24 +12,24 @@ const apiClient = axios.create({
 
 // 添加请求拦截器
 apiClient.interceptors.request.use(
-  (config) => {
+  (config: any) => {
     const token = localStorage.getItem('accessToken')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
     return config
   },
-  (error) => {
+  (error: any) => {
     return Promise.reject(error)
   }
 )
 
 // 添加响应拦截器
 apiClient.interceptors.response.use(
-  (response) => {
+  (response: any) => {
     return response
   },
-  (error) => {
+  (error: any) => {
     if (error.response?.status === 401) {
       // 处理未授权错误
       localStorage.removeItem('accessToken')

@@ -1,5 +1,6 @@
 <template>
   <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- 移除调试信息 -->
     <div class="px-4 py-6 sm:px-0">
       <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-gray-900">节日管理</h1>
@@ -40,7 +41,7 @@
               </div>
               <div class="ml-5 flex-shrink-0">
                 <button
-                  @click="editHoliday(holiday)"
+                  @click="() => editHoliday(holiday)"
                   class="text-indigo-600 hover:text-indigo-900 mr-3"
                 >
                   编辑
@@ -58,127 +59,78 @@
       </div>
 
       <!-- 添加/编辑节日模态框 -->
-      <div v-if="showModal" class="fixed z-10 inset-0 overflow-y-auto">
-        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-          <div class="fixed inset-0 transition-opacity" aria-hidden="true">
-            <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+      <div v-if="showModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 12px; min-width: 400px; max-width: 90%; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+          <h3 style="margin-bottom: 24px; font-size: 20px; font-weight: 600; color: #111827;">
+            {{ isEditing ? '编辑节日' : '添加节日' }}
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">节日名称</label>
+            <input 
+              v-model="currentHoliday.name" 
+              type="text" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;" 
+              placeholder="请输入节日名称"
+            />
           </div>
-
-          <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-
-          <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
-            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-              <div class="sm:flex sm:items-start">
-                <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
-                  <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
-                    {{ isEditing ? '编辑节日' : '添加节日' }}
-                  </h3>
-                  <div class="mt-2">
-                    <form @submit.prevent="saveHoliday">
-                      <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                        <div class="sm:col-span-6">
-                          <label for="name" class="block text-sm font-medium text-gray-700">
-                            节日名称
-                          </label>
-                          <div class="mt-1">
-                            <input
-                              v-model="currentHoliday.name"
-                              type="text"
-                              name="name"
-                              id="name"
-                              required
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-3">
-                          <label for="holidayDate" class="block text-sm font-medium text-gray-700">
-                            节日日期
-                          </label>
-                          <div class="mt-1">
-                            <input
-                              v-model="currentHoliday.holidayDate"
-                              type="date"
-                              name="holidayDate"
-                              id="holidayDate"
-                              required
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-3">
-                          <label for="holidayType" class="block text-sm font-medium text-gray-700">
-                            节日类型
-                          </label>
-                          <div class="mt-1">
-                            <select
-                              v-model="currentHoliday.holidayType"
-                              id="holidayType"
-                              name="holidayType"
-                              required
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            >
-                              <option value="传统节日">传统节日</option>
-                              <option value="法定假日">法定假日</option>
-                              <option value="纪念日">纪念日</option>
-                              <option value="其他">其他</option>
-                            </select>
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-6">
-                          <label for="description" class="block text-sm font-medium text-gray-700">
-                            描述
-                          </label>
-                          <div class="mt-1">
-                            <textarea
-                              v-model="currentHoliday.description"
-                              id="description"
-                              name="description"
-                              rows="3"
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            ></textarea>
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-6">
-                          <div class="flex items-center">
-                            <input
-                              v-model="currentHoliday.isRecurring"
-                              id="isRecurring"
-                              name="isRecurring"
-                              type="checkbox"
-                              class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
-                            />
-                            <label for="isRecurring" class="ml-2 block text-sm text-gray-900">
-                              是否循环节日
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-              <button
-                @click="saveHoliday"
-                type="button"
-                class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm"
-              >
-                保存
-              </button>
-              <button
-                @click="closeModal"
-                type="button"
-                class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
-              >
-                取消
-              </button>
-            </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">节日日期</label>
+            <input 
+              v-model="currentHoliday.holidayDate" 
+              type="date" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;" 
+            />
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">节日类型</label>
+            <select 
+              v-model="currentHoliday.holidayType" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;"
+            >
+              <option value="传统节日">传统节日</option>
+              <option value="法定假日">法定假日</option>
+              <option value="纪念日">纪念日</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">描述</label>
+            <textarea 
+              v-model="currentHoliday.description" 
+              rows="3" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; resize: vertical;" 
+              placeholder="请输入节日描述（可选）"
+            ></textarea>
+          </div>
+          
+          <div style="margin-bottom: 24px;">
+            <label style="display: flex; align-items: center; cursor: pointer;">
+              <input 
+                v-model="currentHoliday.isRecurring" 
+                type="checkbox" 
+                style="margin-right: 8px; width: 16px; height: 16px;" 
+              />
+              <span style="font-size: 14px; color: #374151;">是否循环节日</span>
+            </label>
+          </div>
+          
+          <div style="text-align: right;">
+            <button 
+              @click="closeModal" 
+              style="margin-right: 12px; padding: 10px 20px; border: 1px solid #d1d5db; background: white; border-radius: 6px; font-size: 14px; font-weight: 500; color: #374151; cursor: pointer;"
+            >
+              取消
+            </button>
+            <button 
+              @click="saveHoliday" 
+              style="padding: 10px 20px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer;"
+            >
+              保存
+            </button>
           </div>
         </div>
       </div>
@@ -210,7 +162,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { CalendarIcon, XCircleIcon } from '@heroicons/vue/24/outline'
+import { CalendarIcon, XCircleIcon, CheckCircleIcon } from '@heroicons/vue/24/outline'
 import { holidayApi } from '../../services/apiService'
 
 // 节日数据类型
@@ -282,7 +234,7 @@ const fetchHolidays = async () => {
   
   try {
     const response = await holidayApi.getAllHolidays()
-    holidays.value = response.data
+    holidays.value = response.data || []
   } catch (err) {
     error.value = '获取节日列表失败: ' + (err as Error).message
     console.error('获取节日列表失败:', err)
@@ -298,19 +250,18 @@ const saveHoliday = async () => {
   
   try {
     if (isEditing.value) {
-      // 编辑节日
       await holidayApi.updateHoliday(currentHoliday.value.id, currentHoliday.value)
     } else {
-      // 创建节日
       await holidayApi.createHoliday(currentHoliday.value)
     }
     
     // 重新获取节日列表
     await fetchHolidays()
     closeModal()
-  } catch (err) {
-    error.value = '保存节日失败: ' + (err as Error).message
-    console.error('保存节日失败:', err)
+  } catch (err: any) {
+    console.error('保存节日时发生错误:', err);
+    console.error('错误详情:', err.response);
+    error.value = '保存节日失败: ' + (err.response?.data?.message || err.message || '未知错误')
   } finally {
     loading.value = false
   }
@@ -326,8 +277,8 @@ const deleteHoliday = async (id: number) => {
       await holidayApi.deleteHoliday(id)
       // 重新获取节日列表
       await fetchHolidays()
-    } catch (err) {
-      error.value = '删除节日失败: ' + (err as Error).message
+    } catch (err: any) {
+      error.value = '删除节日失败: ' + (err.response?.data?.message || err.message || '未知错误')
       console.error('删除节日失败:', err)
     } finally {
       loading.value = false

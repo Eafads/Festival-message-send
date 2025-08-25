@@ -17,7 +17,7 @@
           <div class="flex-1 min-w-0">
             <div class="relative rounded-md shadow-sm">
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <SearchIcon class="h-5 w-5 text-gray-400" />
+                <MagnifyingGlassIcon class="h-5 w-5 text-gray-400" />
               </div>
               <input
                 v-model="searchKeyword"
@@ -233,7 +233,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { SearchIcon, StarIcon, EnvelopeIcon, TagIcon } from '@heroicons/vue/24/outline'
+import { MagnifyingGlassIcon, StarIcon, EnvelopeIcon, TagIcon } from '@heroicons/vue/24/outline'
 
 // 好友数据类型
 interface Friend {
