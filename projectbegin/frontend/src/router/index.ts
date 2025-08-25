@@ -33,6 +33,16 @@ const router = createRouter({
       component: () => import('../views/template/TemplateView.vue')
     },
     {
+      path: '/email-logs',
+      name: 'email-logs',
+      component: () => import('../views/EmailLogView.vue')
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: () => import('../views/SettingsView.vue')
+    },
+    {
       path: '/api-test',
       name: 'api-test',
       component: () => import('../views/ApiTestView.vue')

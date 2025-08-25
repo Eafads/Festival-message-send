@@ -101,129 +101,83 @@
       </div>
 
       <!-- 添加/编辑好友模态框 -->
-      <div v-if="showModal" class="fixed z-10 inset-0 overflow-y-auto">
-        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-          <div class="fixed inset-0 transition-opacity" aria-hidden="true">
-            <div class="absolute inset-0 bg-gray-500 opacity-75"></div>
+      <div v-if="showModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 30px; border-radius: 12px; min-width: 400px; max-width: 90%; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+          <h3 style="margin-bottom: 24px; font-size: 20px; font-weight: 600; color: #111827;">
+            {{ isEditing ? '编辑好友' : '添加好友' }}
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">昵称 *</label>
+            <input 
+              v-model="currentFriend.nickname" 
+              type="text" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;" 
+              placeholder="请输入昵称"
+              required
+            />
           </div>
-
-          <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-
-          <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
-            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-              <div class="sm:flex sm:items-start">
-                <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
-                  <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
-                    {{ isEditing ? '编辑好友' : '添加好友' }}
-                  </h3>
-                  <div class="mt-2">
-                    <form @submit.prevent="saveFriend">
-                      <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                        <div class="sm:col-span-6">
-                          <label for="nickname" class="block text-sm font-medium text-gray-700">
-                            昵称 *
-                          </label>
-                          <div class="mt-1">
-                            <input
-                              v-model="currentFriend.nickname"
-                              type="text"
-                              name="nickname"
-                              id="nickname"
-                              required
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-6">
-                          <label for="email" class="block text-sm font-medium text-gray-700">
-                            邮箱
-                          </label>
-                          <div class="mt-1">
-                            <input
-                              v-model="currentFriend.email"
-                              type="email"
-                              name="email"
-                              id="email"
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-6">
-                          <label for="phone" class="block text-sm font-medium text-gray-700">
-                            电话
-                          </label>
-                          <div class="mt-1">
-                            <input
-                              v-model="currentFriend.phone"
-                              type="tel"
-                              name="phone"
-                              id="phone"
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            />
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-6">
-                          <label for="groupId" class="block text-sm font-medium text-gray-700">
-                            分组
-                          </label>
-                          <div class="mt-1">
-                            <select
-                              v-model="currentFriend.groupId"
-                              id="groupId"
-                              name="groupId"
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            >
-                              <option value="">无分组</option>
-                              <option
-                                v-for="group in friendGroups"
-                                :key="group.id"
-                                :value="group.id"
-                              >
-                                {{ group.name }}
-                              </option>
-                            </select>
-                          </div>
-                        </div>
-
-                        <div class="sm:col-span-6">
-                          <label for="notes" class="block text-sm font-medium text-gray-700">
-                            备注
-                          </label>
-                          <div class="mt-1">
-                            <textarea
-                              v-model="currentFriend.notes"
-                              id="notes"
-                              name="notes"
-                              rows="3"
-                              class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                            ></textarea>
-                          </div>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-              <button
-                @click="saveFriend"
-                type="button"
-                class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm"
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">邮箱</label>
+            <input 
+              v-model="currentFriend.email" 
+              type="email" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;" 
+              placeholder="请输入邮箱"
+            />
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">电话</label>
+            <input 
+              v-model="currentFriend.phone" 
+              type="tel" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;" 
+              placeholder="请输入电话"
+            />
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">分组</label>
+            <select 
+              v-model="currentFriend.groupId" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;"
+            >
+              <option value="">无分组</option>
+              <option
+                v-for="group in friendGroups"
+                :key="group.id"
+                :value="group.id"
               >
-                保存
-              </button>
-              <button
-                @click="closeModal"
-                type="button"
-                class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
-              >
-                取消
-              </button>
-            </div>
+                {{ group.name }}
+              </option>
+            </select>
+          </div>
+          
+          <div style="margin-bottom: 24px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #374151;">备注</label>
+            <textarea 
+              v-model="currentFriend.notes" 
+              rows="3" 
+              style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; resize: vertical;" 
+              placeholder="请输入备注"
+            ></textarea>
+          </div>
+          
+          <div style="text-align: right;">
+            <button 
+              @click="closeModal" 
+              style="margin-right: 12px; padding: 10px 20px; border: 1px solid #d1d5db; background: white; border-radius: 6px; font-size: 14px; font-weight: 500; color: #374151; cursor: pointer;"
+            >
+              取消
+            </button>
+            <button 
+              @click="saveFriend" 
+              style="padding: 10px 20px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer;"
+            >
+              保存
+            </button>
           </div>
         </div>
       </div>
@@ -234,6 +188,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { MagnifyingGlassIcon, StarIcon, EnvelopeIcon, TagIcon } from '@heroicons/vue/24/outline'
+import { friendApi } from '../../services/apiService'
 
 // 好友数据类型
 interface Friend {
@@ -259,6 +214,8 @@ const searchKeyword = ref('')
 const showFavoritesOnly = ref(false)
 const showModal = ref(false)
 const isEditing = ref(false)
+const loading = ref(false)
+const error = ref('')
 const currentFriend = ref<Friend>({
   id: 0,
   nickname: '',
@@ -327,39 +284,89 @@ const editFriend = (friend: Friend) => {
 // 关闭模态框
 const closeModal = () => {
   showModal.value = false
+  error.value = ''
+}
+
+// 获取所有好友
+const fetchFriends = async () => {
+  loading.value = true
+  error.value = ''
+  
+  try {
+    const response = await friendApi.getAllFriends()
+    friends.value = response.data || []
+  } catch (err: any) {
+    error.value = '获取好友列表失败: ' + (err.response?.data?.message || err.message || '未知错误')
+    console.error('获取好友列表失败:', err)
+  } finally {
+    loading.value = false
+  }
+}
+
+// 获取所有分组
+const fetchGroups = async () => {
+  try {
+    const response = await friendApi.getAllGroups()
+    friendGroups.value = response.data || []
+  } catch (err: any) {
+    error.value = '获取分组列表失败: ' + (err.response?.data?.message || err.message || '未知错误')
+    console.error('获取分组列表失败:', err)
+  }
 }
 
 // 保存好友
-const saveFriend = () => {
-  if (isEditing.value) {
-    // 编辑好友逻辑
-    const index = friends.value.findIndex(f => f.id === currentFriend.value.id)
-    if (index !== -1) {
-      friends.value[index] = { ...currentFriend.value }
+const saveFriend = async () => {
+  loading.value = true
+  error.value = ''
+  
+  try {
+    if (isEditing.value) {
+      // 编辑好友
+      await friendApi.updateFriend(currentFriend.value.id, currentFriend.value)
+    } else {
+      // 创建好友
+      await friendApi.createFriend(currentFriend.value)
     }
-  } else {
-    // 添加好友逻辑
-    const newFriend = {
-      ...currentFriend.value,
-      id: friends.value.length + 1
-    }
-    friends.value.push(newFriend)
+    
+    // 重新获取好友列表
+    await fetchFriends()
+    closeModal()
+  } catch (err: any) {
+    error.value = '保存好友失败: ' + (err.response?.data?.message || err.message || '未知错误')
+    console.error('保存好友失败:', err)
+  } finally {
+    loading.value = false
   }
-  closeModal()
 }
 
 // 删除好友
-const deleteFriend = (id: number) => {
+const deleteFriend = async (id: number) => {
   if (confirm('确定要删除这个好友吗？')) {
-    friends.value = friends.value.filter(friend => friend.id !== id)
+    loading.value = true
+    error.value = ''
+    
+    try {
+      await friendApi.deleteFriend(id)
+      // 重新获取好友列表
+      await fetchFriends()
+    } catch (err: any) {
+      error.value = '删除好友失败: ' + (err.response?.data?.message || err.message || '未知错误')
+      console.error('删除好友失败:', err)
+    } finally {
+      loading.value = false
+    }
   }
 }
 
 // 切换收藏状态
-const toggleFavorite = (friend: Friend) => {
-  const index = friends.value.findIndex(f => f.id === friend.id)
-  if (index !== -1) {
-    friends.value[index].isFavorite = !friends.value[index].isFavorite
+const toggleFavorite = async (friend: Friend) => {
+  try {
+    await friendApi.toggleFavorite(friend.id, !friend.isFavorite)
+    // 重新获取好友列表
+    await fetchFriends()
+  } catch (err: any) {
+    error.value = '切换收藏状态失败: ' + (err.response?.data?.message || err.message || '未知错误')
+    console.error('切换收藏状态失败:', err)
   }
 }
 
@@ -370,33 +377,7 @@ const toggleFavoriteFilter = () => {
 
 // 组件挂载时获取数据
 onMounted(() => {
-  // 模拟从API获取好友数据
-  friends.value = [
-    {
-      id: 1,
-      nickname: '张三',
-      email: 'zhangsan@example.com',
-      phone: '13800138000',
-      groupId: 1,
-      isFavorite: true,
-      notes: '大学同学'
-    },
-    {
-      id: 2,
-      nickname: '李四',
-      email: 'lisi@example.com',
-      phone: '13800138001',
-      groupId: 2,
-      isFavorite: false,
-      notes: '同事'
-    }
-  ]
-  
-  // 模拟从API获取分组数据
-  friendGroups.value = [
-    { id: 1, name: '家人' },
-    { id: 2, name: '朋友' },
-    { id: 3, name: '同事' }
-  ]
+  fetchFriends()
+  fetchGroups()
 })
 </script>
